@@ -372,7 +372,7 @@ function dlOverlay() {
 async function downloadCut(a, k, c) {
   const msg = a.querySelector('.cm'), fw = a.querySelector('.fsw'), lb = a.querySelector('[data-l]'), btn = a.querySelector('[data-dl]');
   if (dlBusy) return; msg.textContent = ''; msg.style.color = '';
-  const { tabCapSupport, getTabStream, recordElement } = await import('./js/tabcap.js?v=1'), { primeAudio } = await import('./js/recorder.js?v=8');
+  const { tabCapSupport, getTabStream, recordElement } = await import('./js/tabcap.js?v=2'), { primeAudio } = await import('./js/recorder.js?v=8');
   const mode = tabCapSupport();
   if (mode === 'none') { msg.textContent = 'O download do corte funciona no Chrome ou no Edge do computador. Neste navegador ou no celular não há captura de aba.'; return; }
   let actx = null; try { actx = primeAudio(); } catch { actx = null; }
@@ -395,7 +395,7 @@ async function downloadCut(a, k, c) {
     await wait(() => active && active.k === k && pl.getPlayerState() === 1 && pl.getCurrentTime() >= c.start - .05 && pl.getCurrentTime() < c.start + 1.5, 15000, 'O trecho não começou a tocar. Tente de novo.');
     rec = await recordElement({ el: k.stage, stream, ctx: actx }); actx = null;
     T.textContent = 'Gravando o corte…'; const d = c.end - c.start; let last = c.start;
-    await new Promise((res, rej) => { const ck = () => { if (cancelled) return rej(new Error('cancelado')); if (document.hidden) return rej(new Error('A guia saiu da frente e a gravação parou. Deixe a guia visível e tente de novo.')); if (!active || active.k !== k) return res(); let t = last; try { t = pl.getCurrentTime(); } catch {} last = t; setP((t - c.start) / d); if (t >= c.end - .08) return res(); setTimeout(ck, 60); }; ck(); });
+    await new Promise((res, rej) => { let advanced = performance.now(); const ck = () => { if (cancelled) return rej(new Error('cancelado')); if (document.hidden) return rej(new Error('A guia saiu da frente e a gravação parou. Deixe a guia visível e tente de novo.')); if (!active || active.k !== k) return rej(new Error('A reprodução parou antes de o corte terminar. Tente baixar de novo.')); if (!stream.getVideoTracks()[0]?.active || !stream.getAudioTracks()[0]?.active) return rej(new Error('A captura da guia foi interrompida. Tente baixar de novo.')); let t = last, state = -1; try { t = pl.getCurrentTime(); state = pl.getPlayerState(); } catch {} if (t > last + .08) advanced = performance.now(); if (performance.now() - advanced > 12000) return rej(new Error('A reprodução ficou parada por mais de 12 segundos. Confira sua conexão e tente de novo.')); if (state === 0 && t < c.end - .5) return rej(new Error('O vídeo terminou antes do fim deste corte.')); last = t; setP((t - c.start) / d); if (t >= c.end - .08) return res(); setTimeout(ck, 100); }; ck(); });
     setP(1); T.textContent = 'Finalizando o arquivo…';
     const blob = await rec.stop(), kind = rec.kind; rec = null;
     if (!blob || blob.size < 20000) throw new Error('A gravação saiu vazia. Tente de novo.');
@@ -449,7 +449,7 @@ function ctl(a, k, c) {
     pubB.disabled = false;
   };
   a.querySelector('[data-cp]').onclick = async e => { try { await navigator.clipboard.writeText(pubS); e.target.textContent = 'Copiado'; } catch { const r = document.createRange(); r.selectNodeContents(pubT); const g = getSelection(); g.removeAllRanges(); g.addRange(r); e.target.textContent = 'Selecionado: copie'; } setTimeout(() => { e.target.textContent = 'Copiar tudo'; }, 2200); };
-  import('./js/tabcap.js?v=1').then(({ tabCapSupport }) => {
+  import('./js/tabcap.js?v=2').then(({ tabCapSupport }) => {
     if (tabCapSupport() !== 'none') return;
     const dl = a.querySelector('[data-dl]'), sh = a.querySelector('[data-sh]'); dl.hidden = true; sh.hidden = false;
     a.querySelector('.cm').textContent = 'No celular o navegador não permite gravar a tela, então o MP4 sai pelo Chrome ou Edge do computador. Aqui você leva as legendas e o texto de publicação, e manda o corte para o computador.';
