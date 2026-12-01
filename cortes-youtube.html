@@ -79,12 +79,11 @@ textarea{min-height:140px;resize:vertical}input:focus,textarea:focus{outline:0;b
 .fsc{display:none}.fsw.fs{background:#000;display:grid;place-items:center}.fsw.pf{position:fixed;inset:0;z-index:100}
 .fsw.fs .stage{height:min(100%,calc(100vw * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:0}.fsw.fs .fsb,.fsw.fs .dur,.fsw.fs .qa{display:none}
 .fsw.rec .stage{isolation:isolate;transform-style:flat;cursor:default}.fsw.rec .fsc{display:none!important}
-#dlo{position:fixed;inset:0;z-index:200;background:var(--bg,#0b0b0d);color:var(--tx,#fff);display:grid;place-items:center;padding:24px}#dlo[hidden]{display:none}#dlo.side{inset:auto 16px 16px auto;width:min(320px,calc(100vw - 32px));border:1px solid var(--bd,#333);border-radius:16px;place-items:stretch}#dlo .bx{width:min(420px,100%);display:grid;gap:14px;text-align:center}#dlo .bar{height:10px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}#dlo .bar i{display:block;height:100%;width:0;background:var(--ac,#ef6a3a);transition:width .2s linear}#dlo b{font-size:28px;font-variant-numeric:tabular-nums}#dlo p{margin:0;font-size:14px;color:var(--mut,#aaa)}@media(prefers-reduced-motion:reduce){#dlo .bar i{transition:none}}
 .fsw.fs .fsc{display:flex;position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));justify-content:center;gap:12px;z-index:5}
 .fsc button{min-width:56px;min-height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.7);color:#fff;font-size:20px;cursor:pointer}.fsc .fsx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-width:44px;min-height:44px;font-size:16px}
 .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.ov[hidden]{display:none}
 .tm{font:500 12px var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ac)}.card h3{font:600 17px/1.3 var(--font-display);letter-spacing:-.01em;margin:0}.card p{margin:0;font-size:13px}.mut{color:var(--mut)}
-.spkl{font-size:13px;color:var(--mut)}.spkl:empty{display:none}.spkl b{color:var(--tx)}.cm{font-size:12px;color:var(--er);margin:0}
+.spkl{font-size:13px;color:var(--mut)}.spkl:empty{display:none}.spkl b{color:var(--tx)}.cm{font-size:12px;color:var(--er);margin:0}.expg{width:100%;height:8px;accent-color:var(--ac);border-radius:var(--r-pill)}
 .acts{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:auto}.acts .btn{min-height:44px;padding:6px var(--sp-3);font-size:13px;flex:1 1 auto}
 .sum{display:flex;gap:var(--sp-4);align-items:center;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r-lg);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4)}.sum[hidden]{display:none}.sum img{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-sm);flex:none}.sm{flex:1;min-width:0}.sm b{font:600 15px var(--font-display);display:block;margin-bottom:var(--sp-2)}
 .tl{position:relative;height:24px}.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;border-radius:2px;background:var(--bd)}.tl a{position:absolute;top:2px;width:8px;height:20px;margin-left:-4px;display:block;border-radius:3px}.tl a::after{content:"";position:absolute;left:2px;top:3px;width:4px;height:14px;border-radius:2px;background:var(--ac);transition:background .14s,transform .14s}.tl a:hover::after,.tl a:focus-visible::after{background:var(--amber);transform:scaleY(1.3)}.tl a.rej::after{background:var(--mut);opacity:.5}.tl a.apr::after{background:var(--ok)}
@@ -136,7 +135,7 @@ body{padding-left:calc(64px + env(safe-area-inset-left,0px))}
 <div class="wrap">
 <header class="top"><a class="brand" href="/"><img src="favicon.svg" alt="" width="28" height="28">ForjaClip</a><a class="back" href="/">← Voltar ao app</a></header>
 <main>
-<section class="hero rv"><p class="eyebrow">Trechos sugeridos</p><h1>Encontre os melhores <span class="hl">cortes</span> de um vídeo do YouTube</h1><p class="lead">A IA lê o vídeo pelo link e aponta os trechos com mais potencial e cada um aparece num mini player vertical, usando o player oficial do YouTube. Para guardar um corte, o botão “Baixar corte” grava a reprodução na sua guia (Chrome ou Edge no computador).</p></section>
+<section class="hero rv"><p class="eyebrow">Trechos sugeridos</p><h1>Encontre os melhores <span class="hl">cortes</span> de um vídeo do YouTube</h1><p class="lead">A IA analisa a transcrição e sugere trechos. Confira cada um no player oficial em prévia 9:16; para gerar o MP4 final com legenda e enquadramento, selecione o arquivo original no seu aparelho.</p></section>
 <section class="panel" id="pay" hidden aria-labelledby="payT"><p class="ph">Plano Pro</p><h2 id="payT">Cortes do YouTube faz parte do ForjaClip Pro</h2><p class="hint" id="payS" style="margin-bottom:var(--sp-3)">Assine o Pro para a IA ler o vídeo pelo link, sugerir os trechos e gerar os cortes. Legendar vídeos e os cortes com IA do seu próprio arquivo continuam gratuitos no editor.</p><div class="row"><a class="btn pri" id="payB" href="/#plan">Assinar o Pro</a><a class="btn" href="/">Usar o editor grátis</a></div></section>
 <form id="f" class="panel rv rv2">
  <input id="u" type="url" hidden>
@@ -163,16 +162,19 @@ body{padding-left:calc(64px + env(safe-area-inset-left,0px))}
   <label class="rd"><input type="radio" name="fm" value="split"><span><b>Tela dividida</b><small>As duas pessoas aparecem juntas, uma em cima da outra. Usa dois players do YouTube em sincronia, um deles mudo.</small></span></label>
   <label class="rd"><input type="radio" name="fm" value="center"><span><b>Centralizado</b><small>Mostra o meio do quadro, sem seguir ninguém.</small></span></label></fieldset>
  <div class="row" id="posF" style="margin-top:var(--sp-3);align-items:flex-start"></div></section>
-<section id="out" aria-label="Trechos sugeridos"><div class="outh" id="outH" hidden><h2 id="outT"></h2><p>As prévias verticais já mostram as legendas. Toque no play para assistir ao trecho no player oficial do YouTube.</p></div><div class="sum" id="sum" hidden><img id="sumI" alt=""><div class="sm"><b id="sumT"></b><div class="tl" id="tl" role="list" aria-label="Posição dos trechos no vídeo"></div></div><span class="tt" id="sumD"></span></div><div class="bar" id="bar" hidden><div class="tabs" id="tabs" role="group" aria-label="Filtrar trechos"></div><label>Nota mínima<select id="mn"><option value="0">Todas</option><option value="70">70% ou mais</option><option value="80">80% ou mais</option><option value="90">90% ou mais</option></select></label><label>Ordenar<select id="srt"><option value="score">Maior nota</option><option value="time">Ordem no vídeo</option></select></label></div><div class="grid" id="g"></div></section>
+<section id="out" aria-label="Trechos sugeridos"><div class="outh" id="outH" hidden><h2 id="outT"></h2><p>As prévias usam o player oficial do YouTube. Para gerar um MP4 final com legenda e enquadramento, selecione o arquivo original abaixo.</p></div><div class="sum" id="sum" hidden><img id="sumI" alt=""><div class="sm"><b id="sumT"></b><div class="tl" id="tl" role="list" aria-label="Posição dos trechos no vídeo"></div></div><span class="tt" id="sumD"></span></div><div class="bar" id="bar" hidden><div class="tabs" id="tabs" role="group" aria-label="Filtrar trechos"></div><label>Nota mínima<select id="mn"><option value="0">Todas</option><option value="70">70% ou mais</option><option value="80">80% ou mais</option><option value="90">90% ou mais</option></select></label><label>Ordenar<select id="srt"><option value="score">Maior nota</option><option value="time">Ordem no vídeo</option></select></label></div><div class="grid" id="g"></div></section>
 </main>
-<footer class="foot"><a href="/termos.html">Termos</a><a href="/privacidade.html">Privacidade</a><a href="/direitos-autorais.html">Direitos autorais</a><span>As prévias usam o player oficial do YouTube. No Chrome ou Edge para computador, “Baixar corte” grava a reprodução da guia com o enquadramento e as legendas.</span></footer>
+<section class="panel" id="srcExport" hidden aria-labelledby="srcExportT"><p class="ph">Arquivo para exportação</p><h2 id="srcExportT">Gere seus cortes em MP4</h2><p class="hint" style="margin-bottom:var(--sp-3)">Selecione o arquivo original que você tem direito de editar. O ForjaClip monta os cortes em 9:16, aplica a legenda escolhida e processa o vídeo neste aparelho — sem gravação de tela. O arquivo precisa corresponder ao mesmo vídeo e à mesma minutagem do link.</p><label class="opt"><input type="checkbox" id="rightsOk"><span><b>Confirmo que tenho direito ou autorização para editar e exportar este arquivo.</b><small>O arquivo é processado no seu aparelho e não é enviado ao ForjaClip.</small></span></label><div class="row"><label class="btn pri" for="sourceFile">Selecionar arquivo original</label><input id="sourceFile" type="file" accept="video/mp4,video/quicktime,video/*" hidden><button class="btn" id="sourceClear" type="button" hidden>Trocar arquivo</button></div><p id="sourceStatus" class="hint" role="status" aria-live="polite"></p></section>
+<footer class="foot"><a href="/termos.html">Termos</a><a href="/privacidade.html">Privacidade</a><a href="/direitos-autorais.html">Direitos autorais</a><span>O player oficial serve para pré-visualização. Os MP4 são gerados localmente a partir de um arquivo original selecionado pelo usuário; o ForjaClip não baixa o vídeo do YouTube.</span></footer>
 </div>
-<script defer src="config.js"></script><script defer src="vendor/supabase.js"></script><script defer src="vendor/mp4-muxer.js"></script>
+<script defer src="config.js"></script><script defer src="vendor/supabase.js"></script><script defer src="vendor/mp4box.all.min.js"></script><script defer src="vendor/mp4-muxer.js"></script>
 <script type="module">
 import { logError, setTokenGetter } from './js/errlog.js?v=1';   // falhas desta página também vão para o registro de erros
 setTokenGetter(() => token());
 import { localClips, suggestClipsFull, cutsWanted, sentences } from './js/clips.js?v=6';
 import { PRESETS, resolve, chunksOf, perChunk, drawCaption, fontsUrl, loadFont } from './js/captions.js';
+import { openMedia } from './js/media.js?v=10';
+import { ensureProgressive } from './js/remux.js?v=5';
 const $ = s => document.querySelector(s), say = (m, er) => { const e = $('#st'); e.textContent = m; e.classList.toggle('er', !!er); };
 const ytId = u => { try { const x = new URL(u); if (x.hostname === 'youtu.be') return x.pathname.slice(1).slice(0, 11) || null; if (/(^|\.)youtube\.com$/.test(x.hostname)) return x.searchParams.get('v') || (x.pathname.match(/\/(shorts|embed|live)\/([\w-]{11})/) || [])[2] || null; } catch {} return null; };
 const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
@@ -281,6 +283,7 @@ function segsOf(cw) { const o = []; for (const w of cw) { const l = o[o.length -
 const speakerAt = (k, t) => { let r = k.segs[0]; for (const g of k.segs) if (g.s - .3 <= t) r = g; else break; return r ? r.p : 'solo'; };
 const spkText = ps => { const n = ps.map(dname).filter(Boolean); return n.length ? '<b>Fala:</b> ' + n.map(x => x.replace(/[<>&]/g, '')).join(', ') : ''; };
 const UI = { sty: 'iman', thumb: null };
+let ytSource = null, ytExportBusy = false; const ytJobs = new WeakMap();
 const rsNow = () => resolve({ preset: UI.sty, x: .5, y: .66, o: {} });
 const rsFor = k => resolve({ preset: UI.sty, x: k.px, y: k.py, o: {} });
 async function ensureFont() { if (!fontsOn) { fontsOn = true; document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: fontsUrl() })); } const r = rsNow(); await loadFont(r.font, r.wLight, r.wActive); }
@@ -361,51 +364,43 @@ function mount(card, id, c, k) {
 let curClips = [], curId = '', curDur = 1, flt = 'all';
 const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
 // controles de cada cartão: sincronia, edição do texto, posição da legenda e início/fim
-// Baixar o corte: grava, em tempo real, o mini player em tela cheia (vídeo + som + legenda) pela captura de aba do navegador.
-let dlBusy = false;
-function dlOverlay() {
-  let o = document.getElementById('dlo'); if (o) return o;
-  o = document.createElement('div'); o.id = 'dlo'; o.hidden = true; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Baixando o corte');
-  o.innerHTML = '<div class="bx"><p class="dlt">Preparando o corte…</p><b class="dlp" aria-live="off">0%</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p>O corte é gravado em tempo real. Mantenha esta guia aberta e visível até terminar.</p><button type="button" class="btn dlx">Cancelar</button></div>';
-  document.body.append(o); return o;
+// Exportação final usa o arquivo original escolhido pelo usuário e o renderizador local do ForjaClip.
+function updateDownloadButtons() {
+  const ready = !!ytSource && $('#rightsOk').checked;
+  document.querySelectorAll('[data-dl]').forEach(b => { b.disabled = !ready || ytExportBusy; b.textContent = ytSource ? 'Baixar corte (MP4)' : 'Gerar MP4 com o original'; });
 }
-async function downloadCut(a, k, c) {
-  const msg = a.querySelector('.cm'), fw = a.querySelector('.fsw'), lb = a.querySelector('[data-l]'), btn = a.querySelector('[data-dl]');
-  if (dlBusy) return; msg.textContent = ''; msg.style.color = '';
-  const { tabCapSupport, getTabStream, recordElement } = await import('./js/tabcap.js?v=2'), { primeAudio } = await import('./js/recorder.js?v=8');
-  const mode = tabCapSupport();
-  if (mode === 'none') { msg.textContent = 'O download do corte funciona no Chrome ou no Edge do computador. Neste navegador ou no celular não há captura de aba.'; return; }
-  let actx = null; try { actx = primeAudio(); } catch { actx = null; }
-  dlBusy = true; btn.disabled = true;
-  const o = dlOverlay(), T = o.querySelector('.dlt'), P = o.querySelector('.dlp'), B = o.querySelector('.bar'), X = o.querySelector('.dlx');
-  const setP = f => { const v = Math.round(Math.max(0, Math.min(1, f)) * 100); P.textContent = v + '%'; B.firstChild.style.width = v + '%'; B.setAttribute('aria-valuenow', v); };
-  let rec = null, cancelled = false, prevFocus = document.activeElement;
-  const cleanup = () => { o.hidden = true; o.classList.remove('side'); fw.classList.remove('fs', 'pf', 'rec'); document.body.style.overflow = ''; stop(); dlBusy = false; btn.disabled = false; try { prevFocus && prevFocus.focus({ preventScroll: true }); } catch {} };
-  X.onclick = () => { cancelled = true; };
-  const wait = (ok, ms, why) => new Promise((res, rej) => { const t0 = performance.now(), ck = () => { if (cancelled) return rej(new Error('cancelado')); let v = false; try { v = ok(); } catch {} if (v) return res(); if (performance.now() - t0 > ms) return rej(new Error(why)); setTimeout(ck, 50); }; ck(); });
+async function exportOriginalCut(a, k, c) {
+  const msg = a.querySelector('.cm'), progress = a.querySelector('.expg'), cancel = a.querySelector('[data-cancel]');
+  if (!ytSource || !$('#rightsOk').checked) { msg.textContent = 'Selecione o arquivo original e confirme que tem autorização para editá-lo.'; return; }
+  if (ytExportBusy) return;
+  ytExportBusy = true; updateDownloadButtons(); msg.textContent = 'Preparando o MP4 no aparelho…'; progress.hidden = false; progress.value = 0; cancel.hidden = false;
+  const ac = new AbortController(); ytJobs.set(a, ac); cancel.onclick = () => ac.abort();
+  const setStatus = t => { msg.style.color = 'var(--mut)'; msg.textContent = t; };
   try {
-    let stream; try { stream = await getTabStream(); } catch (e) { throw new Error(e && e.name === 'NotAllowedError' ? 'Para baixar, permita compartilhar esta guia (com o áudio) quando o navegador perguntar.' : (e.message || 'Não foi possível capturar a guia.')); }
-    stop(); if (!k.on) lb.click(); await ensureFont();
-    fw.classList.add('fs', 'pf', 'rec'); document.body.style.overflow = 'hidden'; o.classList.toggle('side', mode !== 'element'); o.hidden = false; setP(0); T.textContent = 'Carregando o trecho…'; X.focus({ preventScroll: true });
-    k.pb.b.click();   // inicia o player deste cartão
-    await wait(() => active && active.k === k && active.player && active.player.getPlayerState && active.player.getPlayerState() === 1, 20000, 'O player do YouTube não iniciou. Tente de novo.');
-    const pl = active.player; try { pl.unMute(); pl.setVolume(100); } catch {}
-    // volta ao começo exato do corte e espera o vídeo estar rodando (sem o título e o carregamento do YouTube na gravação)
-    await new Promise(r => setTimeout(r, 1200)); try { pl.seekTo(c.start, true); active.p2 && active.p2.seekTo(c.start, true); } catch {}
-    await wait(() => active && active.k === k && pl.getPlayerState() === 1 && pl.getCurrentTime() >= c.start - .05 && pl.getCurrentTime() < c.start + 1.5, 15000, 'O trecho não começou a tocar. Tente de novo.');
-    rec = await recordElement({ el: k.stage, stream, ctx: actx }); actx = null;
-    T.textContent = 'Gravando o corte…'; const d = c.end - c.start; let last = c.start;
-    await new Promise((res, rej) => { let advanced = performance.now(); const ck = () => { if (cancelled) return rej(new Error('cancelado')); if (document.hidden) return rej(new Error('A guia saiu da frente e a gravação parou. Deixe a guia visível e tente de novo.')); if (!active || active.k !== k) return rej(new Error('A reprodução parou antes de o corte terminar. Tente baixar de novo.')); if (!stream.getVideoTracks()[0]?.active || !stream.getAudioTracks()[0]?.active) return rej(new Error('A captura da guia foi interrompida. Tente baixar de novo.')); let t = last, state = -1; try { t = pl.getCurrentTime(); state = pl.getPlayerState(); } catch {} if (t > last + .08) advanced = performance.now(); if (performance.now() - advanced > 12000) return rej(new Error('A reprodução ficou parada por mais de 12 segundos. Confira sua conexão e tente de novo.')); if (state === 0 && t < c.end - .5) return rej(new Error('O vídeo terminou antes do fim deste corte.')); last = t; setP((t - c.start) / d); if (t >= c.end - .08) return res(); setTimeout(ck, 100); }; ck(); });
-    setP(1); T.textContent = 'Finalizando o arquivo…';
-    const blob = await rec.stop(), kind = rec.kind; rec = null;
-    if (!blob || blob.size < 20000) throw new Error('A gravação saiu vazia. Tente de novo.');
-    const nm = 'forjaclip-' + ((c.title || 'corte').normalize('NFC').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'corte') + '.' + kind;
-    const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = nm; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
-    cleanup(); msg.style.color = 'var(--mut)'; msg.textContent = 'Corte baixado: ' + nm + ' (' + (blob.size / 1048576).toFixed(1) + ' MB).';
-  } catch (e) {
-    try { rec && await rec.cancel(); } catch {} try { actx && actx.close(); } catch {}
-    cleanup(); msg.textContent = e.message === 'cancelado' ? 'Download cancelado.' : (e.message || 'Não foi possível baixar o corte.');
-  }
+    const linkDuration = vDur, durationDiff = Math.abs(ytSource.media.duration - linkDuration);
+    if (linkDuration > 0 && durationDiff > Math.max(1.5, linkDuration * .003)) throw new Error('A duração do arquivo original difere da do vídeo do link. Selecione o mesmo vídeo completo para os tempos dos cortes coincidirem.');
+    if (c.end > ytSource.media.duration + .5) throw new Error('Este trecho termina depois do arquivo selecionado. Confira se escolheu o vídeo correto.');
+    const { renderClip } = await import('./js/render.js?v=11');
+    let frame = c.frame;
+    if (fmode() !== 'center' && (!frame || (!frame.track && !frame.people?.length))) {
+      setStatus('Identificando quem fala no arquivo original…');
+      try {
+        const { analyzeCuts } = await import('./js/speaker.js?v=1');
+        await analyzeCuts(ytSource.file, [c], curWords, { signal: ac.signal, onClip: (clip, result) => { clip.frame = result; }, onProgress: p => { progress.value = p * .25; } }); frame = c.frame;
+      } catch (e) { if (ac.signal.aborted) throw new Error('Geração cancelada.'); setStatus('Não consegui detectar os rostos; vou usar a posição de fala configurada.'); }
+    }
+    const followTrack = frame?.track?.length ? frame.track : (k.shots?.length ? k.shots.map(x => [x.s, x.x / 100]) : k.segs.flatMap(g => [[g.s, (spk.pos[g.p] ?? 50) / 100], [g.e, (spk.pos[g.p] ?? 50) / 100]]));
+    const twoPeople = frame?.people?.length >= 2 ? frame.people : null;
+    const split = fmode() === 'split' && twoPeople ? twoPeople : null;
+    if (fmode() === 'split' && !split) setStatus('Não encontrei duas pessoas no arquivo. Vou enquadrar quem fala.');
+    const style = { preset: UI.sty, x: k.px, y: k.py, cropX: .5, o: {} };
+    const r = await renderClip({ file: ytSource.file, media: ytSource.media, clip: c, words: k.cw, style, W: 1080, H: 1920, fps: 30, opts: { signal: ac.signal, faceTrack: fmode() === 'follow' || (fmode() === 'split' && !split) ? followTrack : null, split, allWords: k.cw }, onProgress: p => { progress.value = .25 + p * .75; if (p > 0) setStatus('Gerando MP4… ' + Math.round(p * 100) + '%'); } });
+    if (!r.blob || r.blob.size < 20000) throw new Error('O arquivo gerado ficou vazio. Tente novamente com o vídeo original.');
+    const base = (c.title || 'corte').normalize('NFC').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'corte';
+    const url = URL.createObjectURL(r.blob), link = document.createElement('a'); link.href = url; link.download = 'forjaclip-' + base + '.mp4'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000);
+    setStatus('MP4 gerado e baixado: ' + link.download + ' (' + (r.blob.size / 1048576).toFixed(1) + ' MB).');
+  } catch (e) { msg.style.color = 'var(--er)'; msg.textContent = e.message === 'Geração cancelada.' ? 'Geração cancelada.' : (e.message || 'Não foi possível gerar este corte.'); }
+  finally { ytJobs.delete(a); cancel.hidden = true; progress.hidden = true; ytExportBusy = false; updateDownloadButtons(); }
 }
 function ctl(a, k, c) {
   a.querySelectorAll('.pbv').forEach(b => { b.onclick = toggleMute; });
@@ -425,7 +420,7 @@ function ctl(a, k, c) {
     const i0 = curWords.indexOf(k.cw[0]), i1 = curWords.indexOf(k.cw[k.cw.length - 1]); if (i0 >= 0 && i1 >= i0) curWords.splice(i0, i1 - i0 + 1, ...out);
     k.cw = out; k.segs = segsOf(out); k.chunks = []; k.n = 0; k.ed = sentences(out); say2('Legenda atualizada.'); kick();
   };
-  a.querySelector('[data-dl]').onclick = () => downloadCut(a, k, c);
+  a.querySelector('[data-dl]').onclick = () => exportOriginalCut(a, k, c);
   // ---- recursos que funcionam em qualquer aparelho, inclusive no celular
   const tcs = (t, vtt) => { t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sc = Math.floor(t % 60), ms = Math.round((t % 1) * 1000); const z = (n, l = 2) => String(n).padStart(l, '0'); return z(h) + ':' + z(m) + ':' + z(sc) + (vtt ? '.' : ',') + z(ms, 3); };
   a.querySelector('[data-srt]').onclick = () => {
@@ -449,14 +444,6 @@ function ctl(a, k, c) {
     pubB.disabled = false;
   };
   a.querySelector('[data-cp]').onclick = async e => { try { await navigator.clipboard.writeText(pubS); e.target.textContent = 'Copiado'; } catch { const r = document.createRange(); r.selectNodeContents(pubT); const g = getSelection(); g.removeAllRanges(); g.addRange(r); e.target.textContent = 'Selecionado: copie'; } setTimeout(() => { e.target.textContent = 'Copiar tudo'; }, 2200); };
-  import('./js/tabcap.js?v=2').then(({ tabCapSupport }) => {
-    if (tabCapSupport() !== 'none') return;
-    const dl = a.querySelector('[data-dl]'), sh = a.querySelector('[data-sh]'); dl.hidden = true; sh.hidden = false;
-    a.querySelector('.cm').textContent = 'No celular o navegador não permite gravar a tela, então o MP4 sai pelo Chrome ou Edge do computador. Aqui você leva as legendas e o texto de publicação, e manda o corte para o computador.';
-    sh.onclick = async () => { const url = location.origin + location.pathname + '?u=' + encodeURIComponent('https://youtu.be/' + curId); const data = { title: 'ForjaClip: cortes de ' + (c.title || 'vídeo'), text: 'Corte sugerido: ' + (c.title || '') + ' (' + fmt(c.start) + ' – ' + fmt(c.end) + ')', url };
-      try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-      try { await navigator.clipboard.writeText(url); a.querySelector('.cm').textContent = 'Link copiado. Abra no Chrome ou Edge do computador e baixe o corte.'; } catch { a.querySelector('.cm').textContent = url; } };
-  });
   const fw = a.querySelector('.fsw'), fsB = a.querySelector('.fsb'), fsP = a.querySelector('.fsp'), isFs = () => document.fullscreenElement === fw || fw.classList.contains('pf');
   const leave = () => { fw.classList.remove('fs', 'pf'); document.body.style.overflow = ''; fsB.focus({ preventScroll: true }); };
   fsB.onclick = async () => { if (!k.on) lb.click(); fw.classList.add('fs'); try { await fw.requestFullscreen(); } catch { fw.classList.add('pf'); document.body.style.overflow = 'hidden'; } kick(); fsP.focus({ preventScroll: true }); };
@@ -489,10 +476,10 @@ function refresh() {
 $('#srt').onchange = $('#mn').onchange = () => refresh();
 function render(id, clips, words) {
   clips.forEach((c, i) => { c.id = 'k' + i; c.st = ''; });
-  stop(); curWords = words; const g = $('#g'); g.replaceChildren(); cards.length = 0; curClips = clips; curId = id; curDur = Math.max(1, words.length ? words[words.length - 1].e : 0, ...clips.map(c => c.end));
+  stop(); curWords = words; $('#srcExport').hidden = false; const g = $('#g'); g.replaceChildren(); cards.length = 0; curClips = clips; curId = id; curDur = Math.max(1, words.length ? words[words.length - 1].e : 0, ...clips.map(c => c.end));
   for (const c of clips) {
     const a = document.createElement('article'); a.className = 'card';
-    a.id = 'cl-' + c.id; a.innerHTML = '<div class="fsw"><div class="stage"><div class="slot"></div><span class="dur"></span><div class="qa" role="group" aria-label="Avaliar trecho"><button type="button" class="ap" aria-pressed="false" aria-label="Aprovar trecho" title="Aprovar">✓</button><button type="button" class="rj" aria-pressed="false" aria-label="Rejeitar trecho" title="Rejeitar">✕</button><button type="button" class="qe" aria-label="Editar legenda deste trecho" title="Editar legenda"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><button type="button" class="fsb" aria-label="Ver em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="fsc"><button type="button" class="fsp" aria-label="Reproduzir ou pausar">▶</button><button type="button" class="fsv pbv" aria-pressed="false" aria-label="Silenciar ou ativar o som"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="fsx" aria-label="Sair da tela cheia">✕</button></div></div><div class="pb"><button type="button" class="pbp" aria-label="Reproduzir trecho">▶</button><input type="range" class="pbr" min="0" max="1000" value="0" step="1" disabled aria-label="Posição no trecho"><span class="pbt" aria-live="off"></span></div><div class="vl"><button type="button" class="pbv" aria-pressed="false" aria-label="Silenciar ou ativar o som"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><input type="range" class="vlr" min="0" max="100" value="80" aria-label="Volume deste player"></div><div class="sy"><label><span>Sincronia da legenda</span><output class="syv"></output></label><input type="range" class="syr" min="-2" max="3" step="0.1" value="0.3" aria-label="Sincronia da legenda deste trecho, em segundos"></div><div class="mr"><span class="sc" tabindex="0"></span><span class="stt" role="status"></span></div><div class="tm"></div><h3></h3><p class="mut rs"></p><button type="button" class="more" hidden aria-expanded="false">Ver mais</button><p class="spkl"></p><p class="cm" role="status"></p><div class="acts"><a class="btn" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a><button class="btn" type="button" data-z>Ver completo</button><button class="btn" type="button" data-l aria-pressed="false">Ver legendas</button><button class="btn" type="button" data-e aria-expanded="false">Editar legenda</button><button class="btn pri" type="button" data-dl>Baixar corte (MP4)</button><button class="btn" type="button" data-srt>Baixar legendas (.srt)</button><button class="btn" type="button" data-pub>Texto para publicar</button><button class="btn" type="button" data-sh hidden>Enviar para o computador</button></div><div class="pubx" hidden><p class="pubt"></p><div class="row"><button class="btn" type="button" data-cp>Copiar tudo</button></div></div><div class="ed" hidden><label class="edl">Texto da legenda<small>Uma frase por linha. Corrija palavras trocadas ou sobrando; o tempo é refeito dentro de cada frase.</small><textarea class="edt" spellcheck="true"></textarea></label><div class="row"><button class="btn pri" type="button" data-ea>Aplicar texto</button></div><fieldset><legend>Posição da legenda <small>Arraste a legenda sobre o vídeo ou use os botões.</small></legend><div class="pad"><button class="btn" type="button" data-mv="l" aria-label="Mover para a esquerda">←</button><button class="btn" type="button" data-mv="u" aria-label="Mover para cima">↑</button><button class="btn" type="button" data-mv="d" aria-label="Mover para baixo">↓</button><button class="btn" type="button" data-mv="r" aria-label="Mover para a direita">→</button><button class="btn" type="button" data-mv="c">Padrão</button></div></fieldset><fieldset><legend>Início e fim do trecho <small>Se o corte pegou parte da frase anterior ou cortou a última palavra.</small></legend><div class="trr"><span>Início <b class="ts"></b></span><button class="btn" type="button" data-tr="s-">−0,5 s</button><button class="btn" type="button" data-tr="s+">+0,5 s</button></div><div class="trr"><span>Fim <b class="te"></b></span><button class="btn" type="button" data-tr="e-">−0,5 s</button><button class="btn" type="button" data-tr="e+">+0,5 s</button></div></fieldset><p class="edm" role="status"></p></div>';
+    a.id = 'cl-' + c.id; a.innerHTML = '<div class="fsw"><div class="stage"><div class="slot"></div><span class="dur"></span><div class="qa" role="group" aria-label="Avaliar trecho"><button type="button" class="ap" aria-pressed="false" aria-label="Aprovar trecho" title="Aprovar">✓</button><button type="button" class="rj" aria-pressed="false" aria-label="Rejeitar trecho" title="Rejeitar">✕</button><button type="button" class="qe" aria-label="Editar legenda deste trecho" title="Editar legenda"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><button type="button" class="fsb" aria-label="Ver em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="fsc"><button type="button" class="fsp" aria-label="Reproduzir ou pausar">▶</button><button type="button" class="fsv pbv" aria-pressed="false" aria-label="Silenciar ou ativar o som"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="fsx" aria-label="Sair da tela cheia">✕</button></div></div><div class="pb"><button type="button" class="pbp" aria-label="Reproduzir trecho">▶</button><input type="range" class="pbr" min="0" max="1000" value="0" step="1" disabled aria-label="Posição no trecho"><span class="pbt" aria-live="off"></span></div><div class="vl"><button type="button" class="pbv" aria-pressed="false" aria-label="Silenciar ou ativar o som"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><input type="range" class="vlr" min="0" max="100" value="80" aria-label="Volume deste player"></div><div class="sy"><label><span>Sincronia da legenda</span><output class="syv"></output></label><input type="range" class="syr" min="-2" max="3" step="0.1" value="0.3" aria-label="Sincronia da legenda deste trecho, em segundos"></div><div class="mr"><span class="sc" tabindex="0"></span><span class="stt" role="status"></span></div><div class="tm"></div><h3></h3><p class="mut rs"></p><button type="button" class="more" hidden aria-expanded="false">Ver mais</button><p class="spkl"></p><p class="cm" role="status"></p><progress class="expg" max="1" value="0" hidden aria-label="Progresso da geração do corte"></progress><button class="btn" type="button" data-cancel hidden>Cancelar geração</button><div class="acts"><a class="btn" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a><button class="btn" type="button" data-z>Ver completo</button><button class="btn" type="button" data-l aria-pressed="false">Ver legendas</button><button class="btn" type="button" data-e aria-expanded="false">Editar legenda</button><button class="btn pri" type="button" data-dl>Baixar corte (MP4)</button><button class="btn" type="button" data-srt>Baixar legendas (.srt)</button><button class="btn" type="button" data-pub>Texto para publicar</button></div><div class="pubx" hidden><p class="pubt"></p><div class="row"><button class="btn" type="button" data-cp>Copiar tudo</button></div></div><div class="ed" hidden><label class="edl">Texto da legenda<small>Uma frase por linha. Corrija palavras trocadas ou sobrando; o tempo é refeito dentro de cada frase.</small><textarea class="edt" spellcheck="true"></textarea></label><div class="row"><button class="btn pri" type="button" data-ea>Aplicar texto</button></div><fieldset><legend>Posição da legenda <small>Arraste a legenda sobre o vídeo ou use os botões.</small></legend><div class="pad"><button class="btn" type="button" data-mv="l" aria-label="Mover para a esquerda">←</button><button class="btn" type="button" data-mv="u" aria-label="Mover para cima">↑</button><button class="btn" type="button" data-mv="d" aria-label="Mover para baixo">↓</button><button class="btn" type="button" data-mv="r" aria-label="Mover para a direita">→</button><button class="btn" type="button" data-mv="c">Padrão</button></div></fieldset><fieldset><legend>Início e fim do trecho <small>Se o corte pegou parte da frase anterior ou cortou a última palavra.</small></legend><div class="trr"><span>Início <b class="ts"></b></span><button class="btn" type="button" data-tr="s-">−0,5 s</button><button class="btn" type="button" data-tr="s+">+0,5 s</button></div><div class="trr"><span>Fim <b class="te"></b></span><button class="btn" type="button" data-tr="e-">−0,5 s</button><button class="btn" type="button" data-tr="e+">+0,5 s</button></div></fieldset><p class="edm" role="status"></p></div>';
     const cw = words.filter(w => w.s >= c.start - .01 && w.s < c.end), ov = document.createElement('canvas'); ov.width = 540; ov.height = 960; ov.className = 'ov'; ov.hidden = false; ov.setAttribute('aria-hidden', 'true'); a.querySelector('.stage').append(ov);
     const k = { sync: SYNC0, px: .5, py: .66, c, cw, ov, stage: a.querySelector('.stage'), segs: segsOf(cw), cx: '', on: true, n: 0, chunks: [], sp: a.querySelector('.spkl'), ps: [...new Set(cw.map(w => w.p))] }; k.shots = shotsOf(c.start, c.end); k.sp.innerHTML = spkText(k.ps); home(k); cards.push(k);
     const lb = a.querySelector('[data-l]'); lb.setAttribute('aria-pressed', 'true'); lb.textContent = 'Ocultar legendas'; lb.onclick = async () => { k.on = !k.on; ov.hidden = !k.on; lb.setAttribute('aria-pressed', k.on); lb.textContent = k.on ? 'Ocultar legendas' : 'Ver legendas'; if (k.on) { await ensureFont(); kick(); } };
@@ -511,7 +498,7 @@ function render(id, clips, words) {
     z.textContent = st.classList.contains('crop') ? 'Ver completo' : 'Enquadrar 9:16';
     k.fsp = a.querySelector('.fsp'); ctl(a, k, c); mount(a, id, c, k); g.append(a);
   }
-  flt = 'all'; $('#srt').value = 'score'; $('#mn').value = '0'; refresh();
+  flt = 'all'; $('#srt').value = 'score'; $('#mn').value = '0'; refresh(); updateDownloadButtons();
   ensureFont().then(kick);
 }
 // ---- galeria de estilos de legenda: prévia animada, com selo GRÁTIS ou PRO
@@ -656,6 +643,23 @@ $('#srtB').onclick = () => {
 let dbT = 0; const later = fn => { clearTimeout(dbT); dbT = setTimeout(fn, 450); };
 $('#u').addEventListener('input', () => later(showPreview)); $('#t').addEventListener('input', e => { if (e.isTrusted) autoFilled = false; later(coverage); });
 setTimeout(showPreview, 300); paywall();
+$('#rightsOk').onchange = updateDownloadButtons;
+$('#sourceFile').onchange = async e => {
+  let file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const status = $('#sourceStatus');
+  if (!$('#rightsOk').checked) { status.textContent = 'Marque a confirmação de autorização antes de selecionar o arquivo.'; return; }
+  if (file.size > 1024 ** 3) { status.textContent = 'Este arquivo passa de 1 GB. Selecione uma versão menor do vídeo.'; return; }
+  status.textContent = 'Lendo o arquivo original no aparelho…'; $('#sourceFile').disabled = true;
+  try {
+    file = await ensureProgressive(file); const media = await openMedia(file);
+    if (!media.video) throw new Error('O arquivo não contém vídeo.');
+    const linkDuration = vDur, delta = Math.abs(media.duration - linkDuration);
+    if (linkDuration > 0 && delta > Math.max(1.5, linkDuration * .003)) throw new Error('A duração difere ' + fmt(delta) + ' do vídeo do link. Selecione o mesmo vídeo completo para manter os tempos dos cortes.');
+    ytSource = { file, media }; $('#sourceStatus').textContent = 'Arquivo pronto: ' + file.name + ' · ' + fmt(media.duration) + '. Os cortes serão gerados neste aparelho.'; $('#sourceClear').hidden = false; updateDownloadButtons();
+  } catch (err) { ytSource = null; $('#sourceClear').hidden = true; status.textContent = err.message || 'Não consegui abrir este arquivo. Use um MP4 ou MOV comum.'; updateDownloadButtons(); }
+  finally { $('#sourceFile').disabled = false; }
+};
+$('#sourceClear').onclick = () => { ytSource = null; $('#sourceStatus').textContent = 'Selecione o arquivo original novamente para gerar os MP4.'; $('#sourceClear').hidden = true; updateDownloadButtons(); };
 $('#f').onsubmit = async e => {
   e.preventDefault(); if (await paywall()) return; $('#tErr').hidden = true; $('#t').removeAttribute('aria-invalid'); const id = ytId($('#u').value.trim()), btn = $('#go');
   if (!id) return say('Cole um link válido do YouTube (youtube.com ou youtu.be).', 1);
