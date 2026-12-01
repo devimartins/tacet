@@ -162,9 +162,9 @@ body{padding-left:calc(64px + env(safe-area-inset-left,0px))}
   <label class="rd"><input type="radio" name="fm" value="split"><span><b>Tela dividida</b><small>As duas pessoas aparecem juntas, uma em cima da outra. Usa dois players do YouTube em sincronia, um deles mudo.</small></span></label>
   <label class="rd"><input type="radio" name="fm" value="center"><span><b>Centralizado</b><small>Mostra o meio do quadro, sem seguir ninguém.</small></span></label></fieldset>
  <div class="row" id="posF" style="margin-top:var(--sp-3);align-items:flex-start"></div></section>
+<section class="panel" id="srcExport" hidden aria-labelledby="srcExportT"><p class="ph">Arquivo para exportação</p><h2 id="srcExportT">Gere seus cortes em MP4</h2><p class="hint" style="margin-bottom:var(--sp-3)">Selecione o arquivo original que você tem direito de editar. O ForjaClip monta os cortes em 9:16, aplica a legenda escolhida e processa o vídeo neste aparelho — sem gravação de tela. O arquivo precisa corresponder ao mesmo vídeo e à mesma minutagem do link.</p><label class="opt"><input type="checkbox" id="rightsOk"><span><b>Confirmo que este é o arquivo original do mesmo vídeo e que tenho direito ou autorização para editá-lo e exportá-lo.</b><small>O arquivo é processado no seu aparelho e não é enviado ao ForjaClip.</small></span></label><div class="row"><label class="btn pri" for="sourceFile">Selecionar arquivo original</label><input id="sourceFile" type="file" accept="video/mp4,video/quicktime,video/*" hidden><button class="btn" id="sourceClear" type="button" hidden>Trocar arquivo</button></div><p id="sourceStatus" class="hint" role="status" aria-live="polite"></p></section>
 <section id="out" aria-label="Trechos sugeridos"><div class="outh" id="outH" hidden><h2 id="outT"></h2><p>As prévias usam o player oficial do YouTube. Para gerar um MP4 final com legenda e enquadramento, selecione o arquivo original abaixo.</p></div><div class="sum" id="sum" hidden><img id="sumI" alt=""><div class="sm"><b id="sumT"></b><div class="tl" id="tl" role="list" aria-label="Posição dos trechos no vídeo"></div></div><span class="tt" id="sumD"></span></div><div class="bar" id="bar" hidden><div class="tabs" id="tabs" role="group" aria-label="Filtrar trechos"></div><label>Nota mínima<select id="mn"><option value="0">Todas</option><option value="70">70% ou mais</option><option value="80">80% ou mais</option><option value="90">90% ou mais</option></select></label><label>Ordenar<select id="srt"><option value="score">Maior nota</option><option value="time">Ordem no vídeo</option></select></label></div><div class="grid" id="g"></div></section>
 </main>
-<section class="panel" id="srcExport" hidden aria-labelledby="srcExportT"><p class="ph">Arquivo para exportação</p><h2 id="srcExportT">Gere seus cortes em MP4</h2><p class="hint" style="margin-bottom:var(--sp-3)">Selecione o arquivo original que você tem direito de editar. O ForjaClip monta os cortes em 9:16, aplica a legenda escolhida e processa o vídeo neste aparelho — sem gravação de tela. O arquivo precisa corresponder ao mesmo vídeo e à mesma minutagem do link.</p><label class="opt"><input type="checkbox" id="rightsOk"><span><b>Confirmo que tenho direito ou autorização para editar e exportar este arquivo.</b><small>O arquivo é processado no seu aparelho e não é enviado ao ForjaClip.</small></span></label><div class="row"><label class="btn pri" for="sourceFile">Selecionar arquivo original</label><input id="sourceFile" type="file" accept="video/mp4,video/quicktime,video/*" hidden><button class="btn" id="sourceClear" type="button" hidden>Trocar arquivo</button></div><p id="sourceStatus" class="hint" role="status" aria-live="polite"></p></section>
 <footer class="foot"><a href="/termos.html">Termos</a><a href="/privacidade.html">Privacidade</a><a href="/direitos-autorais.html">Direitos autorais</a><span>O player oficial serve para pré-visualização. Os MP4 são gerados localmente a partir de um arquivo original selecionado pelo usuário; o ForjaClip não baixa o vídeo do YouTube.</span></footer>
 </div>
 <script defer src="config.js"></script><script defer src="vendor/supabase.js"></script><script defer src="vendor/mp4box.all.min.js"></script><script defer src="vendor/mp4-muxer.js"></script>
@@ -367,7 +367,7 @@ const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
 // Exportação final usa o arquivo original escolhido pelo usuário e o renderizador local do ForjaClip.
 function updateDownloadButtons() {
   const ready = !!ytSource && $('#rightsOk').checked;
-  document.querySelectorAll('[data-dl]').forEach(b => { b.disabled = !ready || ytExportBusy; b.textContent = ytSource ? 'Baixar corte (MP4)' : 'Gerar MP4 com o original'; });
+  document.querySelectorAll('[data-dl]').forEach(b => { b.disabled = !ready || ytExportBusy; b.textContent = ytExportBusy ? 'Gerando MP4…' : !ytSource ? 'Selecione o original acima' : !$('#rightsOk').checked ? 'Confirme a autorização acima' : 'Baixar corte (MP4)'; });
 }
 async function exportOriginalCut(a, k, c) {
   const msg = a.querySelector('.cm'), progress = a.querySelector('.expg'), cancel = a.querySelector('[data-cancel]');
@@ -643,11 +643,10 @@ $('#srtB').onclick = () => {
 let dbT = 0; const later = fn => { clearTimeout(dbT); dbT = setTimeout(fn, 450); };
 $('#u').addEventListener('input', () => later(showPreview)); $('#t').addEventListener('input', e => { if (e.isTrusted) autoFilled = false; later(coverage); });
 setTimeout(showPreview, 300); paywall();
-$('#rightsOk').onchange = updateDownloadButtons;
+$('#rightsOk').onchange = () => { updateDownloadButtons(); if (ytSource) $('#sourceStatus').textContent = $('#rightsOk').checked ? 'Arquivo original pronto para exportar.' : 'Arquivo selecionado. Confirme que é o original do mesmo vídeo e que você pode editá-lo.'; };
 $('#sourceFile').onchange = async e => {
   let file = e.target.files[0]; e.target.value = ''; if (!file) return;
   const status = $('#sourceStatus');
-  if (!$('#rightsOk').checked) { status.textContent = 'Marque a confirmação de autorização antes de selecionar o arquivo.'; return; }
   if (file.size > 1024 ** 3) { status.textContent = 'Este arquivo passa de 1 GB. Selecione uma versão menor do vídeo.'; return; }
   status.textContent = 'Lendo o arquivo original no aparelho…'; $('#sourceFile').disabled = true;
   try {
@@ -655,7 +654,7 @@ $('#sourceFile').onchange = async e => {
     if (!media.video) throw new Error('O arquivo não contém vídeo.');
     const linkDuration = vDur, delta = Math.abs(media.duration - linkDuration);
     if (linkDuration > 0 && delta > Math.max(1.5, linkDuration * .003)) throw new Error('A duração difere ' + fmt(delta) + ' do vídeo do link. Selecione o mesmo vídeo completo para manter os tempos dos cortes.');
-    ytSource = { file, media }; $('#sourceStatus').textContent = 'Arquivo pronto: ' + file.name + ' · ' + fmt(media.duration) + '. Os cortes serão gerados neste aparelho.'; $('#sourceClear').hidden = false; updateDownloadButtons();
+    ytSource = { file, media }; $('#sourceStatus').textContent = 'Arquivo selecionado: ' + file.name + ' · ' + fmt(media.duration) + '. ' + ($('#rightsOk').checked ? 'Pronto para exportar neste aparelho.' : 'Confirme abaixo que é o original do mesmo vídeo e que você pode editá-lo.'); $('#sourceClear').hidden = false; updateDownloadButtons();
   } catch (err) { ytSource = null; $('#sourceClear').hidden = true; status.textContent = err.message || 'Não consegui abrir este arquivo. Use um MP4 ou MOV comum.'; updateDownloadButtons(); }
   finally { $('#sourceFile').disabled = false; }
 };
