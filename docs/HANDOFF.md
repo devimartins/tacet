@@ -216,3 +216,6 @@ O dono decidiu (26/10/2026) não trabalhar mais com o Codex. Não há tarefas ne
 - Exportações concluídas passam a ser contadas em `usage` (kind `export` para vídeo inteiro, `export_cut` para cortes) via `track_use`. Antes de 24/11 não havia esse registro.
 - Pedido de avaliação: barra #rateBar com 5 estrelas depois de cada vídeo exportado (no lote, uma vez ao terminar), até a pessoa avaliar; tocar numa estrela abre o formulário já com a nota. Substitui o convite de 1 vez a cada 30 dias.
 - Política de Privacidade atualizada (contagem de exportações, avaliações, login Google).
+
+
+- 01/12/2026 — Codex: Cortes do YouTube agora exibe as legendas ForjaClip por padrão nas prévias verticais de cada corte; o botão permite ocultá-las. Texto de ajuda e rodapé esclarecem o fluxo do player oficial e que o download de corte grava a guia no Chrome/Edge para computador. `sw.js` v221, `app.js?v=219`. Não foi feito teste visual nem download real.
