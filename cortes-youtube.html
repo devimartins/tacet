@@ -644,7 +644,7 @@ async function autoT(id, resume) {
   autoX.sort((x, y) => x.s - y.s); $('#go').disabled = false; const lines = flat();
   if (err && err.off) { A.parts = []; $('#t').value = ''; autoFilled = false; showManual(); return prog(0, 'A transcrição automática ainda não está disponível. Você pode colar a transcrição manualmente.'); }
   if (err) { logError('yt-transcricao', err, { parte: err.at, de: n }); $('#go').disabled = !$('#t').value.trim(); return failT(all.filter(i => parts[i]).length, N, err.message || 'falha de conexão.', true); }
-  if (!lines.length) { showManual(); prog(0, 'Não encontrei fala neste vídeo. Você pode colar a transcrição manualmente.'); } else { coverage(); prog(1, 'Transcrição automática concluída (' + lines.length + (lines.length === 1 ? ' linha' : ' linhas') + '). Clique em Sugerir trechos.', true); }
+  if (!lines.length) { showManual(); prog(0, 'Não encontrei fala neste vídeo. Você pode colar a transcrição manualmente.'); } else { coverage(); prog(1, 'Transcrição automática concluída (' + lines.length + (lines.length === 1 ? ' linha' : ' linhas') + '). Preparando as sugestões de cortes…', true); if (autoFilled) queueMicrotask(() => { if (pvId === id && autoFilled) $('#f').requestSubmit(); }); }
 }
 $('#retryB').onclick = () => { if (pvId) autoT(pvId, true); };
 const srtT = x => { const ms = Math.round(x * 1000), p = (n, l = 2) => String(n).padStart(l, '0'); return p(Math.floor(ms / 36e5)) + ':' + p(Math.floor(ms / 6e4) % 60) + ':' + p(Math.floor(ms / 1000) % 60) + ',' + p(ms % 1000, 3); };

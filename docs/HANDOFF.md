@@ -219,3 +219,5 @@ O dono decidiu (26/10/2026) não trabalhar mais com o Codex. Não há tarefas ne
 
 
 - 01/12/2026 — Codex: Cortes do YouTube agora exibe as legendas ForjaClip por padrão nas prévias verticais de cada corte; o botão permite ocultá-las. Texto de ajuda e rodapé esclarecem o fluxo do player oficial e que o download de corte grava a guia no Chrome/Edge para computador. `sw.js` v221, `app.js?v=219`. Não foi feito teste visual nem download real.
+
+- 01/12/2026 — Codex: ao terminar a transcrição automática de um link novo, a página inicia a análise de sugestões sem exigir um segundo toque. Transcrições manuais ou editadas continuam exigindo ação explícita. A integração OpenRouter ficou registrada para etapa separada no Worker Cloudflare (não amplia tokens do Codex). `sw.js` v222, `app.js?v=220`.
